@@ -4,27 +4,16 @@
   "private": true,
   "packageManager": "pnpm@12.25.1",
   "dependencies": {
-    "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "6.9.1",
-    "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^13.5.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-scripts": "5.0.1"
+    "react-dom": "^19.3.1"
   },
   "scripts": {
     "prepare": "husky",
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "lint:commit": "commitlint --last --verbose",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+    "start": "rspack serve --mode development",
+    "build": "pnpm typecheck && rspack build --mode production",
+    "test": "rstest run",
+    "typecheck": "tsc",
+    "lint:commit": "commitlint --last --verbose"
   },
   "browserslist": {
     "production": [
@@ -41,6 +30,21 @@
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "husky": "9.1.7"
+    "@rspack/cli": "2.3.5",
+    "@rspack/core": "2.3.5",
+    "@rspack/dev-server": "2.2.3",
+    "@rspack/plugin-react-refresh": "2.0.3",
+    "@rstest/adapter-rspack": "0.12.6",
+    "@rstest/core": "0.12.6",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "husky": "9.1.7",
+    "jsdom": "31.0.1",
+    "react-refresh": "0.19.0",
+    "sass-embedded": "1.108.2",
+    "sass-loader": "17.1.1",
+    "typescript": "5.9.3"
   }
 }

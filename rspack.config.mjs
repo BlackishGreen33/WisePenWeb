@@ -1,0 +1,53 @@
+import { resolve } from 'node:path';
+import { rspack } from '@rspack/core';
+import { ReactRefreshRspackPlugin } from '@rspack/plugin-react-refresh';
+
+export default (_env, { mode }) => {
+  const isDevelopment = mode === 'development';
+
+  return {
+    entry: './src/main.tsx',
+    output: {
+      path: 'build',
+      publicPath: '/',
+      clean: true,
+      filename: isDevelopment ? '[name].js' : '[name].[contenthash:8].js',
+    },
+    resolve: {
+      extensions: ['.tsx', '.ts', '...'],
+      tsConfig: resolve(import.meta.dirname, 'tsconfig.json'),
+    },
+    module: {
+      parser: {
+        'css/auto': { namedExports: false },
+      },
+      rules: [
+        {
+          test: /\.[jt]sx?$/,
+          exclude: /node_modules/,
+          loader: 'builtin:swc-loader',
+          options: {
+            detectSyntax: 'auto',
+            jsc: {
+              transform: {
+                react: { runtime: 'automatic', refresh: isDevelopment },
+                reactCompiler: true,
+              },
+            },
+          },
+        },
+        { test: /\.css$/i, type: 'css/auto' },
+        { test: /\.scss$/i, type: 'css/auto', use: ['sass-loader'] },
+      ],
+    },
+    plugins: [
+      new rspack.HtmlRspackPlugin({ template: './public/index.html' }),
+      isDevelopment && new ReactRefreshRspackPlugin(),
+    ],
+    devServer: {
+      host: 'localhost',
+      port: 3000,
+      historyApiFallback: true,
+    },
+  };
+};

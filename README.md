@@ -1,8 +1,10 @@
 # WisePenWeb
 
-WisePen 前端 V2 实现，基于 React。
+WisePen 前端 V2，使用 React、TypeScript 和 Rspack。
 
 ## 本地开发
+
+Node.js 和 pnpm 版本分别见 `.nvmrc` 和 `package.json`。
 
 ```bash
 pnpm install
@@ -14,8 +16,33 @@ pnpm start
 ## 验证与构建
 
 ```bash
+pnpm typecheck
 pnpm test
 pnpm build
 ```
 
-生产构建输出到 `build/` 目录。
+生产构建先检查类型，再输出到 `build/`。React Compiler 由 Rspack 内置的 SWC loader 启用。
+
+## 目录结构
+
+```text
+src/
+├── main.tsx         # 挂载 React
+├── app/             # 应用页面与路由
+│   ├── page.tsx     # 首页
+│   ├── layouts/     # 应用布局
+│   └── routes/      # 路由参数与页面装配
+├── styles/          # 全局 SCSS 样式
+├── features/        # 按产品功能放置页面、组件、状态、请求和类型
+├── apis/            # 通用请求与鉴权
+├── components/ui/   # 通用 UI 组件
+├── hooks/           # 通用 React hooks
+├── lib/             # 基础设施和第三方库封装
+├── types/           # 全局类型声明
+└── constants/       # 全局常量
+```
+
+`@/` 指向 `src/`。
+跨功能调用从对应功能的 `index.ts` 导入。共用目录放与具体功能无关的代码，供 `app/` 和 `features/` 使用。
+
+全局样式入口是 `src/styles/global.scss`。组件局部样式可放在 `.module.scss` 文件。
