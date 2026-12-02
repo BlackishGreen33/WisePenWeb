@@ -17,15 +17,3 @@ body {
   min-width: 320px;
   min-height: 100vh;
 }
-
-.app {
-  display: grid;
-  min-height: 100vh;
-  padding: 24px;
-  place-items: center;
-}
-
-h1 {
-  margin: 0;
-  font-size: clamp(2rem, 8vw, 4rem);
-}
