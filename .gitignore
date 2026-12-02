@@ -11,6 +11,9 @@
 # production
 /build
 
+# build analysis
+/.rsdoctor
+
 # misc
 .DS_Store
 .env.local

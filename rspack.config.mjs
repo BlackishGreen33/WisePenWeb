@@ -1,8 +1,9 @@
 import { resolve } from 'node:path';
+import { RsdoctorRspackPlugin } from '@rsdoctor/core';
 import { rspack } from '@rspack/core';
 import { ReactRefreshRspackPlugin } from '@rspack/plugin-react-refresh';
 
-export default (_env, { mode }) => {
+export default (env, { mode }) => {
   const isDevelopment = mode === 'development';
 
   return {
@@ -60,6 +61,14 @@ export default (_env, { mode }) => {
     plugins: [
       new rspack.HtmlRspackPlugin({ template: './public/index.html' }),
       isDevelopment && new ReactRefreshRspackPlugin(),
+      env?.rsdoctor === true &&
+        new RsdoctorRspackPlugin({
+          disableClientServer: true,
+          output: {
+            mode: 'brief',
+            reportDir: resolve(import.meta.dirname, '.rsdoctor'),
+          },
+        }),
     ],
     devServer: {
       host: 'localhost',

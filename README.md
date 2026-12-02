@@ -24,6 +24,8 @@ pnpm build
 
 生产构建先检查类型，再输出到 `build/`。React Compiler 由 Rspack 内置的 SWC loader 启用。
 
+运行 `pnpm analyze` 可生成 Rsdoctor 报告 `.rsdoctor/rsdoctor-report.html`，用于离线查看构建耗时与产物体积。分析构建输出到 `.rsdoctor/build/`。
+
 ## 目录结构
 
 ```text
