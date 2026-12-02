@@ -16,6 +16,7 @@ pnpm start
 ## 验证与构建
 
 ```bash
+pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build

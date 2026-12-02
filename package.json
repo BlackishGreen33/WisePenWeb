@@ -17,6 +17,7 @@
     "build": "pnpm typecheck && rspack build --mode production",
     "test": "rstest run",
     "typecheck": "tsc",
+    "lint": "biome check --formatter-enabled=false .",
     "lint:commit": "commitlint --last --verbose"
   },
   "browserslist": {
@@ -32,6 +33,7 @@
     ]
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@rspack/cli": "2.3.5",
