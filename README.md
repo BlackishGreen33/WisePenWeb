@@ -47,6 +47,6 @@ src/
 `@/` 指向 `src/`。
 跨功能调用从对应功能的 `index.ts` 导入。共用目录放与具体功能无关的代码，供 `app/` 和 `features/` 使用。
 
-全局样式入口是 `src/styles/global.scss`。Tailwind 和 shadcn/ui 的主题定义在同目录的 `tailwind.css`。Tailwind 扫描 `src/` 中的工具类，组件的局部样式可放在 `.module.scss` 文件。
+全局样式和 Tailwind、shadcn/ui 主题统一放在 `src/styles/global.scss`。Rspack 先用 Sass 将入口编译为 CSS，再交给 Tailwind。Tailwind 扫描 `src/` 中的工具类，组件的局部样式可放在 `.module.scss` 文件。
 
 shadcn/ui 使用 Base UI 和 Nova 样式。运行 `pnpm exec shadcn add button` 可将组件源码生成到 `src/components/ui/`。

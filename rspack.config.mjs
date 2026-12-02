@@ -37,7 +37,24 @@ export default (_env, { mode }) => {
           },
         },
         { test: /\.css$/i, type: 'css/auto', use: ['@tailwindcss/webpack'] },
-        { test: /\.scss$/i, type: 'css/auto', use: ['sass-loader'] },
+        {
+          test: /\.scss$/i,
+          type: 'css/auto',
+          oneOf: [
+            {
+              include: resolve(import.meta.dirname, 'src/styles/global.scss'),
+              use: [
+                '@tailwindcss/webpack',
+                {
+                  loader: 'sass-loader',
+                  // 保留导入语句中的空格，供 Tailwind 解析。
+                  options: { sassOptions: { style: 'expanded' } },
+                },
+              ],
+            },
+            { use: ['sass-loader'] },
+          ],
+        },
       ],
     },
     plugins: [
