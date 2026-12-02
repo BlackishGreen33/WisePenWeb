@@ -32,17 +32,20 @@ src/
 │   ├── page.tsx     # 首页
 │   ├── layouts/     # 应用布局
 │   └── routes/      # 路由参数与页面装配
-├── styles/          # 全局 SCSS 样式
+├── styles/          # 全局样式入口和主题
 ├── features/        # 按产品功能放置页面、组件、状态、请求和类型
 ├── apis/            # 通用请求与鉴权
 ├── components/ui/   # 通用 UI 组件
 ├── hooks/           # 通用 React hooks
 ├── lib/             # 基础设施和第三方库封装
 ├── types/           # 全局类型声明
+├── utils/           # 通用纯函数
 └── constants/       # 全局常量
 ```
 
 `@/` 指向 `src/`。
 跨功能调用从对应功能的 `index.ts` 导入。共用目录放与具体功能无关的代码，供 `app/` 和 `features/` 使用。
 
-全局样式入口是 `src/styles/global.scss`。组件局部样式可放在 `.module.scss` 文件。
+全局样式入口是 `src/styles/global.scss`。Tailwind 和 shadcn/ui 的主题定义在同目录的 `tailwind.css`。Tailwind 扫描 `src/` 中的工具类，组件的局部样式可放在 `.module.scss` 文件。
+
+shadcn/ui 使用 Base UI 和 Nova 样式。运行 `pnpm exec shadcn add button` 可将组件源码生成到 `src/components/ui/`。
