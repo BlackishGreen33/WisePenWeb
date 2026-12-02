@@ -36,7 +36,7 @@ export default (_env, { mode }) => {
             },
           },
         },
-        { test: /\.css$/i, type: 'css/auto' },
+        { test: /\.css$/i, type: 'css/auto', use: ['@tailwindcss/webpack'] },
         { test: /\.scss$/i, type: 'css/auto', use: ['sass-loader'] },
       ],
     },
