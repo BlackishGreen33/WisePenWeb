@@ -4,7 +4,7 @@ WisePen 前端 V2，使用 React、TypeScript 和 Rspack。
 
 ## 本地开发
 
-Node.js 和 pnpm 版本分别见 `.nvmrc` 和 `package.json`。
+Node.js 和 pnpm 版本分别见根目录的 `.nvmrc` 和 `package.json`。以下命令在仓库根目录运行。
 
 ```bash
 pnpm install
@@ -22,14 +22,16 @@ pnpm test
 pnpm build
 ```
 
-生产构建先检查类型，再输出到 `build/`。React Compiler 由 Rspack 内置的 SWC loader 启用。
+生产构建先检查类型，再输出到 `apps/web/build/`。React Compiler 由 Rspack 内置的 SWC loader 启用。
 
-运行 `pnpm analyze` 可生成 Rsdoctor 报告 `.rsdoctor/rsdoctor-report.html`，用于离线查看构建耗时与产物体积。分析构建输出到 `.rsdoctor/build/`。
+运行 `pnpm analyze` 可生成 Rsdoctor 报告 `apps/web/.rsdoctor/rsdoctor-report.html`，用于离线查看构建耗时与产物体积。分析构建输出到 `apps/web/.rsdoctor/build/`。
 
 ## 目录结构
 
+根目录维护 pnpm 工作区、锁文件、Biome 和 Git 提交检查。Web 应用及其构建、测试和 shadcn/ui 配置放在 `apps/web/`。
+
 ```text
-src/
+apps/web/src/
 ├── main.tsx         # 挂载 React
 ├── app/             # 应用页面与路由
 │   ├── page.tsx     # 首页
@@ -46,9 +48,9 @@ src/
 └── constants/       # 全局常量
 ```
 
-`@/` 指向 `src/`。
-跨功能调用从对应功能的 `index.ts` 导入。共用目录放与具体功能无关的代码，供 `app/` 和 `features/` 使用。
+`@/` 指向 `apps/web/src/`。
+跨功能调用从对应功能的 `index.ts` 导入。应用内的共用目录供 `app/` 和 `features/` 使用。多个应用需要复用时，再抽成工作区包。
 
-全局样式和 Tailwind、shadcn/ui 主题统一放在 `src/styles/global.scss`。Rspack 先用 Sass 将入口编译为 CSS，再交给 Tailwind。Tailwind 扫描 `src/` 中的工具类，组件的局部样式可放在 `.module.scss` 文件。
+全局样式和 Tailwind、shadcn/ui 主题统一放在 `apps/web/src/styles/global.scss`。Rspack 先用 Sass 将入口编译为 CSS，再交给 Tailwind。Tailwind 扫描 Web 应用的 `src/` 中的工具类，组件的局部样式可放在 `.module.scss` 文件。
 
-shadcn/ui 使用 Base UI 和 Nova 样式。运行 `pnpm exec shadcn add button` 可将组件源码生成到 `src/components/ui/`。
+shadcn/ui 使用 Base UI 和 Nova 样式。运行 `pnpm --filter wisepen-web exec shadcn add button` 可将组件源码生成到 `apps/web/src/components/ui/`。
