@@ -13,9 +13,11 @@
     "react-scripts": "5.0.1"
   },
   "scripts": {
+    "prepare": "husky",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "lint:commit": "commitlint --last --verbose",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
@@ -35,5 +37,10 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "husky": "9.1.7"
   }
 }
