@@ -1,0 +1,29 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "files": {
+    "includes": ["**", "!!**/build", "!!**/coverage"]
+  },
+  "assist": {
+    "includes": ["**/*.{js,jsx,mjs,cjs,ts,tsx}"],
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "includes": ["**/*.{js,jsx,mjs,cjs,ts,tsx}"],
+    "rules": {
+      "correctness": {
+        "noUnusedImports": "error",
+        "useExhaustiveDependencies": "warn"
+      },
+      "nursery": {
+        "useReactCompiler": "error"
+      },
+      "suspicious": {
+        "noExplicitAny": "error"
+      }
+    }
+  }
+}
