@@ -7,7 +7,7 @@
     "start": "pnpm --filter wisepen-web run start",
     "build": "pnpm --filter wisepen-web run build",
     "analyze": "pnpm --filter wisepen-web run analyze",
-    "test": "pnpm --filter wisepen-web run test",
+    "test": "node --test biome/react-effects.test.mjs && pnpm --filter wisepen-web run test",
     "typecheck": "pnpm --filter wisepen-web run typecheck",
     "lint": "biome check --formatter-enabled=false .",
     "lint:commit": "commitlint --last --verbose"

@@ -1,7 +1,7 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "files": {
-    "includes": ["**", "!!**/build", "!!**/coverage"]
+    "includes": ["**", "!!**/build", "!!**/coverage", "!!biome/vendor"]
   },
   "assist": {
     "includes": ["**/*.{js,jsx,mjs,cjs,ts,tsx}"],
@@ -29,6 +29,10 @@
   "plugins": [
     {
       "path": "./biome/no-unnecessary-use-prefix.grit",
+      "includes": ["apps/web/src/**/*.{js,jsx,ts,tsx}"]
+    },
+    {
+      "path": "./biome/react-effects.js",
       "includes": ["apps/web/src/**/*.{js,jsx,ts,tsx}"]
     }
   ],
