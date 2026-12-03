@@ -1,0 +1,29 @@
+language js
+
+pattern hook_call() {
+    or {
+        JsCallExpression(callee=r"(?:.*[.]\s*)?use(?:[A-Z0-9][A-Za-z0-9_$]*)?"),
+        JsCallExpression(callee=$callee) where {
+            $callee <: within JsModule(items=contains JsNamedImportSpecifier(
+                name=r"use(?:[A-Z0-9][A-Za-z0-9_$]*)?",
+                local_name=$callee
+            ))
+        }
+    }
+}
+
+or {
+    JsFunctionDeclaration(id=$name, body=$body),
+    JsFunctionExportDefaultDeclaration(id=$name, body=$body),
+    JsVariableDeclarator(
+        id=$name,
+        initializer=JsInitializerClause(expression=or {
+            JsArrowFunctionExpression(body=$body),
+            JsFunctionExpression(body=$body)
+        })
+    )
+} where {
+    $name <: r"use[A-Z0-9][A-Za-z0-9_$]*",
+    $body <: not contains hook_call(),
+    register_diagnostic(span=$name, message="函数没有调用 Hook，请去掉 use 前缀。")
+}
