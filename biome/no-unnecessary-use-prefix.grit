@@ -1,5 +1,6 @@
 language js
 
+// 具名导入的本地别名也算 Hook 调用，按当前模块的导入声明匹配。
 pattern hook_call() {
     or {
         JsCallExpression(callee=r"(?:.*[.]\s*)?use(?:[A-Z0-9][A-Za-z0-9_$]*)?"),

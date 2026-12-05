@@ -1,5 +1,6 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "extends": ["./biome/import-boundaries.jsonc"],
   "files": {
     "includes": ["**", "!!**/build", "!!**/coverage", "!!biome/vendor"]
   },
@@ -32,84 +33,8 @@
       "includes": ["apps/web/src/**/*.{js,jsx,ts,tsx}"]
     },
     {
-      "path": "./biome/react-effects.js",
+      "path": "./biome/react-effects/plugin.js",
       "includes": ["apps/web/src/**/*.{js,jsx,ts,tsx}"]
-    }
-  ],
-  "overrides": [
-    {
-      "includes": ["apps/web/src/{apis,utils}/**", "apps/web/src/**/*Api.ts"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedImports": {
-              "level": "error",
-              "options": {
-                "patterns": [
-                  {
-                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
-                    "message": "工具和 API 层保持为纯 TypeScript，把 React 相关代码移到组件或 Hook。"
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "includes": ["apps/web/src/hooks/**"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedImports": {
-              "level": "error",
-              "options": {
-                "patterns": [
-                  {
-                    "group": [
-                      "@/features",
-                      "@/features/**",
-                      "**/../features",
-                      "**/../features/**"
-                    ],
-                    "message": "顶层 hooks 只放通用 Hook，依赖业务功能的 Hook 放到对应的 features 模块。"
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "includes": ["apps/web/src/hooks/**/*Api.ts"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedImports": {
-              "level": "error",
-              "options": {
-                "patterns": [
-                  {
-                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
-                    "message": "工具和 API 层保持为纯 TypeScript，把 React 相关代码移到组件或 Hook。"
-                  },
-                  {
-                    "group": [
-                      "@/features",
-                      "@/features/**",
-                      "**/../features",
-                      "**/../features/**"
-                    ],
-                    "message": "顶层 hooks 只放通用 Hook，依赖业务功能的 Hook 放到对应的 features 模块。"
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
     }
   ]
 }

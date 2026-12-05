@@ -1,0 +1,69 @@
+{
+  "overrides": [
+    {
+      "includes": ["apps/web/src/{apis,utils}/**", "apps/web/src/**/*Api.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "工具和 API 层保持为纯 TypeScript，把 React 相关代码移到组件或 Hook。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/hooks/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/features", "@/features/**", "**/../features", "**/../features/**"],
+                    "message": "顶层 hooks 只放通用 Hook，依赖业务功能的 Hook 放到对应的 features 模块。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    // 这个范围同时命中前两类规则。Biome 会覆盖 patterns，需要在这里列全两组限制。
+    {
+      "includes": ["apps/web/src/hooks/**/*Api.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "工具和 API 层保持为纯 TypeScript，把 React 相关代码移到组件或 Hook。"
+                  },
+                  {
+                    "group": ["@/features", "@/features/**", "**/../features", "**/../features/**"],
+                    "message": "顶层 hooks 只放通用 Hook，依赖业务功能的 Hook 放到对应的 features 模块。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
