@@ -1,12 +1,11 @@
 // 从 Biome 的语义模型还原上游规则读取的声明、引用与作用域。
+import { identifierName, literalName } from '../literals.js';
 import {
   CLASS_BOUNDARIES,
   createSyntaxTree,
   FUNCTION_BOUNDARIES,
   FUNCTION_DECLARATIONS,
   IDENTIFIER_BINDINGS,
-  identifierName,
-  literalName,
   REFERENCE_NODES,
 } from './syntax.js';
 
