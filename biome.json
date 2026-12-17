@@ -1,6 +1,5 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
-  "extends": ["./biome/import-boundaries.jsonc"],
   "files": {
     "includes": ["**", "!!**/build", "!!**/coverage", "!!biome/vendor"]
   },
@@ -13,7 +12,7 @@
     }
   },
   "linter": {
-    "includes": ["**/*.{js,jsx,mjs,cjs,ts,tsx}"],
+    "includes": ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
     "rules": {
       "correctness": {
         "noUnusedImports": "error",
@@ -31,6 +30,10 @@
     {
       "path": "./biome/no-unnecessary-use-prefix.grit",
       "includes": ["apps/web/src/**/*.{js,jsx,ts,tsx}"]
+    },
+    {
+      "path": "./biome/import-boundaries.js",
+      "includes": ["apps/web/src/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"]
     },
     {
       "path": "./biome/react-effects/plugin.js",
