@@ -1,7 +1,7 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "files": {
-    "includes": ["**", "!!**/build", "!!**/coverage"]
+    "includes": ["**", "!!**/build", "!!**/coverage", "!!**/storybook-static"]
   },
   "assist": {
     "includes": ["**/*.{js,jsx,mjs,cjs,ts,tsx}"],
@@ -25,5 +25,21 @@
         "noExplicitAny": "error"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "apps/web/src/components/base/**/*.tsx",
+        "apps/web/src/hooks/use-mobile.ts",
+        "apps/web/src/hooks/use-highlighted-code.ts",
+        "apps/web/src/lib/highlighter.tsx"
+      ],
+      "assist": {
+        "enabled": false
+      },
+      "linter": {
+        "enabled": false
+      }
+    }
+  ]
 }

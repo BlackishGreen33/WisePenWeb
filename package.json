@@ -9,8 +9,10 @@
     "analyze": "pnpm --filter wisepen-web run analyze",
     "test": "pnpm --filter wisepen-web run test",
     "typecheck": "pnpm --filter wisepen-web run typecheck",
-    "lint": "biome check --formatter-enabled=false .",
-    "lint:commit": "commitlint --last --verbose"
+    "lint": "biome check --formatter-enabled=false . && node scripts/check-import-boundaries.mjs",
+    "lint:commit": "commitlint --last --verbose",
+    "storybook": "pnpm --filter wisepen-web run storybook",
+    "storybook:build": "pnpm --filter wisepen-web run storybook:build"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
