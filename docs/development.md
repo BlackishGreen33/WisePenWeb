@@ -16,6 +16,21 @@ pnpm start
 
 启动后访问 <http://localhost:3000>。根目录脚本会将命令转发给 `apps/web` 工作区包。
 
+## 开发 API 代理
+
+从仓库根目录运行以下命令。Rspack 只代理对应本机地址上的 `/api/` 请求，页面刷新、静态文件和热更新仍由开发服务器处理。
+
+| 环境 | 启动命令 | 本机入口 | 代理目标 |
+| --- | --- | --- | --- |
+| 测试（默认） | `pnpm start` | <http://localhost:3000> | `http://test.wisepen.oriole.cn/` |
+| 正式（显式选择） | `WISEPEN_API_ENV=production pnpm start` | <http://127.0.0.1:3000> | `https://wisepen.oriole.cn/` |
+
+切回测试服时停止开发服务器，再用 `WISEPEN_API_ENV=test pnpm start` 启动。未知环境值会使启动失败。测试站点需要校园网或校园 VPN Docker 隧道。连不上时检查本机到隧道的连通性、DNS 和代理错误，目标保持为启动时选择的环境。
+
+本机 `/api/user/getUserInfo` 暂按后端控制器路径转发为 `/user/getUserInfo`，实际入口和前缀需要测试网关验证。联调时先核对未登录查询的 HTTP 状态和 JSON 响应类型。HTML、网关 404、重定向和超时表示接口尚未连通。
+
+开发代理去除 Cookie 的 Domain，使 Cookie 仅属于当前本机主机，保留 Path、HttpOnly 和过期属性。登录和退出使用同一规则，测试与正式 Cookie 由不同主机名隔离。生产构建的页面仍向同源 `/api/` 请求，部署时由网关提供接口路由。
+
 ## 检查与构建
 
 | 命令 | 用途 |
@@ -40,7 +55,7 @@ pnpm start
 | `apps/web/src/app/` | 应用页面、布局及路由参数与页面装配。 |
 | `apps/web/src/features/` | 按产品功能组织页面、组件、状态、请求和类型。 |
 | `apps/web/src/components/base/` | 通用基础组件，维护约定见[基础组件指南](components.md)。 |
-| `apps/web/src/apis/` | 通用请求与鉴权。 |
+| `apps/web/src/apis/` | 通用请求、响应校验与错误分类。 |
 | `apps/web/src/hooks/` | 通用 React hooks。 |
 | `apps/web/src/lib/` | 基础设施和第三方库封装。 |
 | `apps/web/src/styles/` | 全局样式入口和主题。Tailwind 与 shadcn/ui 主题集中在 `global.scss`。 |

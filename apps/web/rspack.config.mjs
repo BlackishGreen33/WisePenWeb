@@ -3,6 +3,36 @@ import { RsdoctorRspackPlugin } from '@rsdoctor/core';
 import { rspack } from '@rspack/core';
 import { ReactRefreshRspackPlugin } from '@rspack/plugin-react-refresh';
 
+function createDevServer() {
+  const environment = process.env.WISEPEN_API_ENV ?? 'test';
+  if (environment !== 'test' && environment !== 'production') {
+    throw new Error('WISEPEN_API_ENV 只接受 test 或 production');
+  }
+
+  const production = environment === 'production';
+  const host = production ? '127.0.0.1' : 'localhost';
+  const port = 3000;
+
+  return {
+    host,
+    port,
+    historyApiFallback: true,
+    proxy: [
+      {
+        // Cookie 不按端口隔离，只接受当前环境对应的本机 Host。
+        pathFilter: (pathname, request) =>
+          pathname.startsWith('/api/') && request.headers.host === `${host}:${port}`,
+        target: production ? 'https://wisepen.oriole.cn/' : 'http://test.wisepen.oriole.cn/',
+        pathRewrite: { '^/api/': '/' },
+        changeOrigin: true,
+        cookieDomainRewrite: '',
+        followRedirects: false,
+        proxyTimeout: 8_000,
+      },
+    ],
+  };
+}
+
 export default (env, { mode }) => {
   const isDevelopment = mode === 'development';
 
@@ -70,10 +100,6 @@ export default (env, { mode }) => {
           },
         }),
     ],
-    devServer: {
-      host: 'localhost',
-      port: 3000,
-      historyApiFallback: true,
-    },
+    ...(isDevelopment && { devServer: createDevServer() }),
   };
 };
