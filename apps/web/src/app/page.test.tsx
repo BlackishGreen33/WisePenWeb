@@ -4,7 +4,7 @@ import Page from './page';
 
 afterEach(cleanup);
 
-test('renders the WisePen heading', () => {
+test('renders the home heading', () => {
   render(<Page />);
-  screen.getByRole('heading', { name: 'WisePen' });
+  screen.getByRole('heading', { name: '首页' });
 });
