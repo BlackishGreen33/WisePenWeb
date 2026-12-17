@@ -4,7 +4,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Button } from '../../components/base/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '../../components/base/dialog';
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '../../components/base/drawer';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../../components/base/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../../components/base/dropdown-menu';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '../../components/base/hover-card';
 import { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from '../../components/base/popover';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '../../components/base/sheet';
@@ -23,7 +23,7 @@ export const DestructiveConfirmation: Story = {
 };
 
 export const Menus: Story = {
-  render: () => <DropdownMenu><DropdownMenuTrigger render={<Button variant="outline" />}>文档操作</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuLabel>操作</DropdownMenuLabel><DropdownMenuItem>重命名</DropdownMenuItem><DropdownMenuItem>复制链接</DropdownMenuItem><DropdownMenuSeparator /><DropdownMenuItem variant="destructive">移至回收站</DropdownMenuItem></DropdownMenuContent></DropdownMenu>,
+  render: () => <DropdownMenu><DropdownMenuTrigger render={<Button variant="outline" />}>文档操作</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuGroup><DropdownMenuLabel>操作</DropdownMenuLabel><DropdownMenuItem>重命名</DropdownMenuItem><DropdownMenuItem>复制链接</DropdownMenuItem></DropdownMenuGroup><DropdownMenuSeparator /><DropdownMenuItem variant="destructive">移至回收站</DropdownMenuItem></DropdownMenuContent></DropdownMenu>,
 };
 
 export const PopoverAndTooltip: Story = {
