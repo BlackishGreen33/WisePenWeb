@@ -1,4 +1,5 @@
 import { resolve } from 'node:path';
+import { pluginReact } from '@rsbuild/plugin-react';
 import { pluginSass } from '@rsbuild/plugin-sass';
 import { pluginTailwindcss } from '@rsbuild/plugin-tailwindcss';
 import type { StorybookConfig } from 'storybook-react-rsbuild';
@@ -15,7 +16,7 @@ const config: StorybookConfig = {
   },
   rsbuildFinal: (rsbuildConfig) => {
     rsbuildConfig.plugins ??= [];
-    rsbuildConfig.plugins.push(pluginSass(), pluginTailwindcss());
+    rsbuildConfig.plugins.push(pluginReact(), pluginSass(), pluginTailwindcss());
     rsbuildConfig.resolve ??= {};
     rsbuildConfig.resolve.alias = {
       ...rsbuildConfig.resolve.alias,
