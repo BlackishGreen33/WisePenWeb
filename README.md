@@ -40,7 +40,7 @@ apps/web/src/
 │   └── routes/      # 路由参数与页面装配
 ├── styles/          # 全局样式入口和主题
 ├── features/        # 按产品功能放置页面、组件、状态、请求和类型
-├── apis/            # 通用请求与鉴权
+├── apis/            # 通用请求与响应处理
 ├── components/      # 跨功能组合组件
 │   └── base/        # shadcn/ui 通用基础组件
 ├── hooks/           # 通用 React hooks
@@ -52,7 +52,12 @@ apps/web/src/
 
 组件与 Storybook 约定见 [基础组件指南](docs/components.md)，开发环境和检查命令见 [开发指南](docs/development.md)。
 
-`@/` 指向 `apps/web/src/`。
-跨功能调用从对应功能的 `index.ts` 导入。应用内的共用目录供 `app/` 和 `features/` 使用。多个应用需要复用时，再抽成工作区包。
+`@/` 指向 `apps/web/src/`。多个应用需要复用同一份代码时，再抽成工作区包。
+
+`pnpm lint` 通过 `@/` 和相对路径判断模块归属。检查范围包括普通导入、类型导入、重新导出，以及路径固定的 `import()` 和 `require()`。
+
+- 同一功能内可以直接引用内部文件。`app/`、`main.tsx` 和其他功能通过该功能的 `index.ts` 导入，例如 `@/features/chat`。
+- `features/` 不能导入应用层（`app/` 和 `main.tsx`）。共用目录（如 `components/base/`、`hooks/` 和 `lib/`）不能导入应用层或 `features/`。
+- `apis/`、`utils/` 和以 `Api.ts` 结尾的文件不能导入 `react`、`react-dom` 及其子路径。
 
 全局样式和 Tailwind、shadcn/ui 主题统一放在 `apps/web/src/styles/global.scss`。Rspack 先用 Sass 将入口编译为 CSS，再交给 Tailwind。Tailwind 扫描 Web 应用的 `src/` 中的工具类，组件的局部样式可放在 `.module.scss` 文件。
